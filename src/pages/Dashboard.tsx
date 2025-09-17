@@ -69,63 +69,63 @@ const fetchHolidays = async (year: number, month: number) => {
 
 // Fallback local holiday data for India
 const commonHolidays: Record<number, Array<{day: number, name: string, description?: string}>> = { 
-  0: [ 
+  0: [  // January
     { day: 1, name: "New Year's Day", description: "First day of the year in the Gregorian calendar" }, 
-    { day: 14, name: "Makar Sankranti", description: "Harvest festival celebrating the arrival of spring" }, 
+    { day: 14, name: "Makar Sankranti / Pongal", description: "Harvest festival celebrating the arrival of spring" }, 
     { day: 26, name: "Republic Day", description: "National holiday celebrating the adoption of the Constitution of India" } 
   ], 
-  1: [ 
-    { day: 19, name: "Shivaji Jayanti", description: "Birth anniversary of Chhatrapati Shivaji Maharaj" }, 
-    { day: 21, name: "Maha Shivaratri", description: "Hindu festival celebrating Lord Shiva" }, 
-    { day: 14, name: "Valentine's Day", description: "Widely recognized corporate day, sometimes included informally" } 
+  1: [  // February
+    { day: 14, name: "Valentine's Day", description: "Widely recognized day of love and affection" },
+    { day: 26, name: "Maha Shivaratri", description: "Hindu festival celebrating Lord Shiva" }
   ], 
-  2: [ 
-    { day: 8, name: "Holi", description: "Festival of colors celebrating the arrival of spring" }, 
-    { day: 22, name: "Ugadi", description: "New Year's Day for Karnataka, Andhra Pradesh and Telangana" }, 
-    { day: 29, name: "Good Friday", description: "Christian holiday commemorating the crucifixion of Jesus Christ" } 
+  2: [  // March
+    { day: 14, name: "Holi", description: "Festival of colors celebrating the arrival of spring" }, 
+    { day: 29, name: "Ugadi / Gudi Padwa", description: "New Year festival in Andhra, Telangana, Karnataka, and Maharashtra" } 
   ], 
-  3: [ 
+  3: [  // April
+    { day: 10, name: "Ram Navami", description: "Celebrates the birth of Lord Rama" }, 
+    { day: 13, name: "Mahavir Jayanti", description: "Birth of Lord Mahavir, 24th Tirthankara of Jainism" },
     { day: 14, name: "Dr. Ambedkar Jayanti", description: "Birth anniversary of Dr. B.R. Ambedkar" }, 
-    { day: 22, name: "Ram Navami", description: "Celebrates the birth of Lord Rama" } 
+    { day: 18, name: "Good Friday", description: "Christian holiday commemorating the crucifixion of Jesus Christ" } 
   ], 
-  4: [ 
+  4: [  // May
     { day: 1, name: "Labour Day", description: "International Workers' Day" }, 
-    { day: 9, name: "Buddha Purnima", description: "Celebrates the birth of Gautama Buddha" }, 
-    { day: 17, name: "Basava Jayanti", description: "Birth anniversary of Basavanna, a philosopher from Karnataka" } 
+    { day: 12, name: "Buddha Purnima", description: "Celebrates the birth of Gautama Buddha" } 
   ], 
-  5: [ 
-    { day: 20, name: "Rath Yatra", description: "Famous Hindu festival associated with Lord Jagannath" }, 
-    { day: 16, name: "Bakrid / Eid al-Adha", description: "Festival of sacrifice celebrated by Muslims" } 
+  5: [  // June
+    { day: 6, name: "Bakrid / Eid al-Adha", description: "Festival of sacrifice celebrated by Muslims" }
   ], 
-  6: [ 
-    { day: 29, name: "Guru Purnima", description: "Day to honor spiritual and academic teachers" }, 
-    { day: 19, name: "Muharram", description: "Islamic New Year, a day of mourning" } 
+  6: [  // July
+    { day: 7, name: "Muharram / Ashura", description: "Islamic day of mourning" },
+    { day: 9, name: "Guru Purnima", description: "Day to honor spiritual and academic teachers" }
   ], 
-  7: [ 
+  7: [  // August
     { day: 15, name: "Independence Day", description: "India's independence from British rule" }, 
-    { day: 19, name: "Janmashtami", description: "Birth of Lord Krishna" }, 
-    { day: 29, name: "Varalakshmi Vratam", description: "Popular in Karnataka and South India, seeking wealth and prosperity" } 
+    { day: 16, name: "Janmashtami", description: "Birth of Lord Krishna" }, 
+    { day: 27, name: "Ganesh Chaturthi", description: "Festival celebrating Lord Ganesha" } 
   ], 
-  8: [ 
+  8: [  // September
     { day: 5, name: "Teachers' Day", description: "Honors teachers and their contributions" }, 
-    { day: 28, name: "Milad-un-Nabi", description: "Birthday of Prophet Muhammad" }, 
-    { day: 15, name: "Onam", description: "Harvest festival mainly in Kerala but observed in Bangalore IT sector" } 
+    { day: 6, name: "Onam", description: "Harvest festival mainly in Kerala" }, 
+    { day: 25, name: "Navratri Begins", description: "Nine-day Hindu festival celebrating Goddess Durga" } 
   ], 
-  9: [ 
-    { day: 2, name: "Gandhi Jayanti", description: "Birthday of Mahatma Gandhi" }, 
-    { day: 15, name: "Dussehra", description: "Victory of good over evil - Lord Rama vs Ravana" }, 
-    { day: 24, name: "Diwali", description: "Festival of lights celebrated across India" } 
-  ], 
-  10: [ 
+  9: [  // October
+  { day: 2, name: "Gandhi Jayanti", description: "Birthday of Mahatma Gandhi" }, 
+  { day: 2, name: "Dussehra (Vijayadashami)", description: "Victory of good over evil - Lord Rama vs Ravana" }, 
+  { day: 20, name: "Diwali", description: "Festival of lights celebrated across India" }, 
+  { day: 21, name: "Govardhan Puja / Balipadyami", description: "Day after Diwali, also known as Annakut in North India" } 
+],
+ 
+  10: [  // November
     { day: 1, name: "Kannada Rajyotsava", description: "State formation day of Karnataka" }, 
-    { day: 4, name: "Diwali (Balipadyami)", description: "Day after Diwali - family celebration in Karnataka" }, 
-    { day: 8, name: "Guru Nanak Jayanti", description: "Birth anniversary of Guru Nanak Dev Ji" } 
+    { day: 5, name: "Guru Nanak Jayanti", description: "Birth anniversary of Guru Nanak Dev Ji" } 
   ], 
-  11: [ 
+  11: [  // December
     { day: 25, name: "Christmas", description: "Christian holiday celebrating the birth of Jesus Christ" }, 
     { day: 31, name: "New Year's Eve", description: "Celebration marking the end of the year" } 
   ] 
 };
+
 
 
 interface HolidayData {

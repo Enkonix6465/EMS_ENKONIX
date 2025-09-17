@@ -559,9 +559,9 @@ export default function SearchAttendanceDashboard() {
                   <thead className="bg-green-100 dark:bg-green-900 text-black dark:text-gray-200 font-bold">
                     <tr>
                       <th className="border px-3 py-2">Month</th>
-                      <th className="border px-3 py-2">Working Days</th>
+                      <th className="border px-3 py-2">Business Days</th>
                       <th className="border px-3 py-2 text-blue-600 dark:text-blue-300">
-                        Working Days (Till Today)
+                        Business Days (Till Today)
                       </th>
                       <th className="border px-3 py-2">Present</th>
                       <th className="border px-3 py-2">Half</th>

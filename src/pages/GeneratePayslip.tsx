@@ -129,7 +129,7 @@ const PayslipGenerator = () => {
   useEffect(() => {
     if (!employee || !salary || !summary || !month) return;
     // Mirror the computation used in handlePreview (per-day, joining-aware)
-    const stdDays = summary.totalWorkingDays || 23;
+    const stdDays = summary.totalWorkingDays || 22;
     const workedDays = summary.presentDays || 0;
 
     // Joining-aware effective scheduled days

@@ -787,8 +787,8 @@ const PayslipGenerator = () => {
     salary: Salary,
     summary: Summary
   ) => {
-    const stdDays = summary.totalWorkingDays || 23;
-    const workedDays = summary.presentDays || 23;
+    const stdDays = summary.totalWorkingDays || 22;
+    const workedDays = summary.presentDays || 22;
     const absentDays = summary.absentDays || 0;
 
     // Calculate paid days (max 1 day absent allowed without deduction)
